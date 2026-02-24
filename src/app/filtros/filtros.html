@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="preview">
+        <img [style.filter]="filtroCSS" src="https://wallpapers.com/images/hd/cartoon-dinosaur-4x1r5bon8uvtqsze.jpg" alt="Imagen a editar" width="400" />
+    </div>
+    <div class="controles-preestablecidos">
+        <h3>Filtros Preestablecidos</h3>
+        <button (click)="aplicarBlancoNegro()">Blanco y Negro</button>
+        <button (click)="aplicarSepia()">Vintage (Sepia)</button>
+        <button (click)="aplicarVintage()">Vintage+</button>
+        <button (click)="aplicarClassico()">Clásico</button>
+        <button (click)="reset()">Reset</button>
+    </div>
+    <div class="sliders">
+        <h3>Controless</h3>
+        
+        <div class="slider-group">
+          <label>Brillo: {{ filtroConfig().brillo }}%</label>
+          <input type="range" min="0" max="200" [value]="filtroConfig().brillo" 
+                 (input)="actualizarBrillo($event)" />
+        </div>
+
+        <div class="slider-group">
+          <label>Contraste: {{ filtroConfig().contraste }}%</label>
+          <input type="range" min="0" max="200" [value]="filtroConfig().contraste" 
+                 (input)="actualizarContraste($event)" />
+        </div>
+
+        <div class="slider-group">
+          <label>Blur: {{ filtroConfig().blur }}px</label>
+          <input type="range" min="0" max="20" [value]="filtroConfig().blur" 
+                 (input)="actualizarBlur($event)" />
+        </div>
+    </div>
+</div>
